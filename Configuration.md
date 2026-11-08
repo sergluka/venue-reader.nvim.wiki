@@ -10,7 +10,7 @@ and rendering settings are supplied by the server.
 ```lua
 require("venue-reader").setup({
   server = { auto_install = true },
-  summary = { mode = "front", highlight = "VenueReaderSummary" },
+  summary = { mode = "front", semantic_highlighting = true },
   commands = { timeout_ms = 5000 },
   treesitter = { enabled = true, auto_install = true },
   settings = { fix = {} },
@@ -25,7 +25,7 @@ require("venue-reader").setup({
     cmd = { "/absolute/path/to/venue-reader", "--stdio" },
     auto_install = false,
   },
-  summary = { mode = "front", highlight = "VenueReaderSummary" },
+  summary = { mode = "front", semantic_highlighting = true },
   commands = { timeout_ms = 5000 },
   treesitter = { enabled = false },
   settings = { fix = {} },
@@ -62,3 +62,8 @@ a second copy of the server's complete option reference.
 
 Use `:help venue-reader-setup` for the offline reference. The
 [native help source](https://github.com/sergluka/venue-reader.nvim/blob/master/doc/venue-reader-setup.txt) covers the same topic in Vim help format.
+
+The adapter requires the compatible server series declared in its central release
+manifest. Structured-summary development currently requires an explicit compatible
+local build through `server.cmd`; automatic installation reports an incompatible
+pin until a corresponding server release is published and pinned.

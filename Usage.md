@@ -14,7 +14,7 @@ directory. Buffers in the same managed session share a client.
 - `:VenueReader stop` delegates to `:lsp stop venue_reader`.
 - `:VenueReader restart` resolves the executable, then delegates to native restart
   (or enable when no client is running).
-- `:VenueReader summary front|above|codelens|off` selects the session summary mode.
+- `:VenueReader summary front|above|hidden|codelens|off` selects the session summary mode.
 - `:VenueReader status` shows session, binary, version, acquisition and failure state.
 - `:VenueReader install server` explicitly retries discovery/installation.
 - `:VenueReader install grammar` retries optional FIX parser acquisition.

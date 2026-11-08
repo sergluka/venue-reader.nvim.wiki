@@ -93,7 +93,8 @@ Use `require("venue-reader")` for the public module.
 | `start()`, `stop()`, `restart()` | Native lifecycle helpers described in [Usage](https://github.com/sergluka/venue-reader.nvim/wiki/Usage) |
 | `status([bufnr])` | Return session, acquisition, annotation and Tree-sitter state |
 | `install([target])` | Discover/install `"server"` (default) or `"grammar"` |
-| `summary(mode)` | Select `front`, `above`, `codelens` or `off` |
+| `summary(mode)` | Select `front`, `above`, `hidden`, `codelens` or `off` |
+| `current_summary([opts])` | Cached cursor-row text, chunks or statusline content |
 | `yank([opts])` | Decode a cursor field, line range or live Visual selection |
 | `operator()` | Expression mapping for the decoded `g@` operator |
 | `dictionary([name])` | Choose or select a dictionary |
@@ -120,3 +121,7 @@ For structural mappings, see
 
 Use `:help venue-reader-commands` for the offline reference. The
 [native help source](https://github.com/sergluka/venue-reader.nvim/blob/master/doc/venue-reader-commands.txt) covers the same topic in Vim help format.
+
+`current_summary({ winid = 0, format = "text" })` returns cached cursor-row text.
+Use `format = "chunks"` for virtual text or `"statusline"` for escaped highlighted
+statusline/winbar content. See [Summaries](https://github.com/sergluka/venue-reader.nvim/wiki/Summaries).

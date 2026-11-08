@@ -7,6 +7,66 @@ already supplies, and keep protocol analysis in the server. Use synthetic FIX
 examples built from public specifications. Documentation must describe current,
 completed behavior.
 
+## Interactive feature worktrees
+
+From the plugin checkout you want to test:
+
+```sh
+make dev
+```
+
+Git selects the server worktree on the same branch as the plugin. The primary
+`venue-reader` repository must be next to the primary plugin checkout; worktrees
+can live elsewhere. Directory names do not need to match. No match, multiple
+matches or detached HEAD require an explicit override:
+
+```sh
+make dev SERVER_DIR=/absolute/path/to/server-worktree
+```
+
+The launcher builds that server in Cargo's dev profile and loads the plugin from
+its own checkout. It reads the binary path from Cargo's compiler-artifact output,
+including custom `CARGO_TARGET_DIR` locations. A failed build stops startup.
+
+The launcher sources your normal `init.lua` or `init.vim`, keeping your usual
+plugins, options and Tree-sitter settings. Git, Cargo and the Rust toolchain are
+required; Cargo can fetch missing dependencies. Test dependencies are not needed.
+
+Open a log with `:edit`, or supply file arguments directly:
+
+```sh
+nvim -u /absolute/path/to/plugin-worktree/scripts/dev.lua log.fix
+```
+
+Matching Git branches select future worktrees without editing config or release
+pins; use `SERVER_DIR` (or `VENUE_READER_DEV_SERVER_DIR` for direct startup) to
+select a different pairing. The server still needs to be compatible with the selected
+plugin. Server project/modeline settings remain active. Restart to rebuild the
+server and reload plugin changes. `make dev NVIM=/path/to/nvim` selects Neovim.
+See `:help venue-reader-dev-launcher` for the offline reference.
+
+### One-time configuration hooks
+
+Before loading your init, the launcher sets `VENUE_READER_DEV_PLUGIN_DIR` and
+`VENUE_READER_DEV_SERVER`. Add these optional overrides to your existing plugin
+spec, retaining your regular paths as fallbacks. For lazy.nvim:
+
+```lua
+{
+  "sergluka/venue-reader.nvim",
+  dir = vim.env.VENUE_READER_DEV_PLUGIN_DIR or "/path/to/normal/plugin",
+  opts = {
+    server = {
+      cmd = { vim.env.VENUE_READER_DEV_SERVER or "/path/to/normal/server", "--stdio" },
+    },
+  },
+}
+```
+
+Keep your other options. Normal startup uses the fallback paths because the
+overrides exist only in the development Neovim process. The launcher does not
+patch Lazy internals or call plugin setup separately from your configuration.
+
 ## Test setup
 
 The headless tests use [mini.test](https://github.com/nvim-mini/mini.test) and
