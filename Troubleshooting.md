@@ -12,6 +12,15 @@ checkhealth venue-reader
 Status describes the current buffer/session and acquisition state. Health checks
 requirements and global state without installing a parser or parsing a buffer.
 
+## Plugin disabled because another FIX plugin loaded first
+
+fix.nvim and venue-reader.nvim share a load marker. The first plugin to load
+wins; the second warns once and skips initialization. A blocked `setup()` does
+nothing. Disable the unwanted plugin in your plugin manager and restart Neovim.
+The guard leaves runtimepath entries in place, so installed Tree-sitter query
+files can still be discovered. It does not detect other FIX plugins or LSP
+clients configured independently.
+
 ## No LSP attachment
 
 Confirm `:set filetype?` reports `fix`. Use a normal buffer with an explicit
