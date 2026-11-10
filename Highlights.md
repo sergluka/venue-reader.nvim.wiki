@@ -6,7 +6,7 @@ Neovim renders tag names, enum labels and group paths as native inlay hints.
 Configure their server output through the existing settings:
 
 ```lua
-require("venue-reader").setup({
+vim.lsp.config("venue_reader", {
   settings = { fix = {
     inlayHints = {
       tagNames = { enabled = true },

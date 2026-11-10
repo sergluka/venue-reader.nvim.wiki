@@ -60,6 +60,10 @@ spec, retaining your regular paths as fallbacks. For lazy.nvim:
       cmd = { vim.env.VENUE_READER_DEV_SERVER or "/path/to/normal/server", "--stdio" },
     },
   },
+  config = function(_, opts)
+    vim.lsp.config("venue_reader", { settings = { fix = {} } })
+    require("venue-reader").setup(opts)
+  end,
 }
 ```
 

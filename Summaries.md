@@ -79,7 +79,8 @@ vim.lsp.inlay_hint.enable(false, { bufnr = 0 })
 
 CodeLens mode opts into native CodeLens. Native disable is reported without an
 automatic fallback. Mode changes set `fix.messageSummary.channels.inlayHints`,
-`codeLens`, and `semanticTokens`; contradictory explicit setup values are rejected. Project/modeline
+`codeLens`, and `semanticTokens`. These mode values replace channel values from
+`vim.lsp.config` or live client edits at each client start and each mode change. Project/modeline
 settings keep their higher priority. Suppressed semantic metadata retains base-styled
 text and is reported in status. Status/health report effective conflicts and
 sources rather than overriding them. After correcting a blocking override, select

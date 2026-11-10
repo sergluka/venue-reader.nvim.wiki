@@ -6,14 +6,14 @@
 
 Open a `*.fix` file, or use `:set ft=fix`. A buffer must have an explicit name;
 `:file /path/log.fix` assigns one without saving, and `:saveas` also works.
-Renaming closes the old server document before opening the new one. The project
-root is the nearest parent containing `.venue-reader.toml`, otherwise the file's
-directory. Buffers in the same managed session share a client.
+Renaming closes the old server document before opening the new one. By default,
+the root is the nearest parent containing `.venue-reader.toml`, otherwise the
+file's directory. Native `root_dir` can supply another rule. Buffers in the same managed session share a client.
 
 - `:VenueReader start` delegates to `:lsp enable venue_reader`.
 - `:VenueReader stop` delegates to `:lsp stop venue_reader`.
-- `:VenueReader restart` resolves the executable, then delegates to native restart
-  (or enable when no client is running).
+- `:VenueReader restart` delegates to native restart (or enable when no client
+  is running), using the configured native transport or server discovery.
 - `:VenueReader summary front|above|hidden|codelens|off` selects the session summary mode.
 - `:VenueReader status` shows session, binary, version, acquisition and failure state.
 - `:VenueReader install server` explicitly retries discovery/installation.

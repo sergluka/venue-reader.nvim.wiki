@@ -25,8 +25,9 @@ against the server's current registry, which may have changed while the UI was o
 
 Yank/settings require a named FIX buffer with its native client attached and its
 server configuration ready. Tag/dictionary also work without a FIX document:
-they reuse the current owned client or a session matching cwd's nearest
-`.venue-reader.toml` root, otherwise cwd. A new session starts unattached through
+they reuse the current owned client or resolve the configured root for the
+invoking buffer. By default the root is cwd's nearest `.venue-reader.toml`,
+otherwise cwd; native `root_dir` can supply another rule. A new session starts unattached through
 native LSP and can be reused by later FIX buffers. These commands do not change an
 unrelated buffer's filetype. Native stop/restart also manage these sessions.
 Configuration-not-ready errors are reported without polling; invoke the command
@@ -68,8 +69,10 @@ provider; failures can partially succeed and some providers only emit warnings.
 The plugin does not claim atomic clipboard updates.
 
 `commands.timeout_ms` is a finite positive integer (default 5000). The deadline
-starts after client acquisition and covers bootstrap plus requests, excluding
-binary discovery/installation and time spent choosing in `vim.ui.select`.
+starts when the operation is created and covers root resolution, client
+acquisition, bootstrap and requests. Time spent choosing in `vim.ui.select` is
+excluded. A root resolver that never calls back times out; late resolution cannot
+start a client solely for the expired command.
 Timeouts cancel native outstanding requests; late answers do not write registers
 or open previews.
 

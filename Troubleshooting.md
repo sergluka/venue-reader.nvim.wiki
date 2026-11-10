@@ -83,7 +83,7 @@ Use the server's
 [troubleshooting guide](https://github.com/sergluka/venue-reader/wiki/Troubleshooting)
 for dictionary resolution, input formats, diagnostics and generic LSP behavior.
 Use its [settings reference](https://github.com/sergluka/venue-reader/wiki/Configuration-Reference)
-for settings under `settings.fix`.
+for settings registered through `vim.lsp.config("venue_reader", { settings = ... })`.
 
 ## In-editor help
 

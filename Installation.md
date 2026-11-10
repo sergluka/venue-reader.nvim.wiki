@@ -7,7 +7,7 @@ Choose one installation method.
 ## LazyVim
 
 Create `lua/plugins/venue-reader.lua` in your Neovim configuration directory.
-LazyVim loads this spec automatically and calls setup through `opts`:
+LazyVim loads this spec automatically; register native settings before setup:
 
 ```lua
 -- lua/plugins/venue-reader.lua
@@ -18,7 +18,11 @@ return {
       { "nvim-treesitter/nvim-treesitter", branch = "main" },
       { "nvim-treesitter/nvim-treesitter-textobjects", branch = "main" },
     },
-    opts = {},
+    opts = {}, -- adapter options
+    config = function(_, opts)
+      vim.lsp.config("venue_reader", { settings = { fix = {} } })
+      require("venue-reader").setup(opts)
+    end,
   },
 }
 ```
@@ -47,7 +51,9 @@ No other Neovim plugin is required. Server discovery starts when a named FIX
 buffer is opened. Built-in help is available with `:help venue-reader`; the
 [help reference](https://github.com/sergluka/venue-reader.nvim/blob/master/doc/venue-reader.txt) covers commands, options and Lua helpers.
 
-Discovery reuses a compatible explicit command, PATH executable or managed
+An explicit native `cmd` bypasses discovery; its reported server version must
+match the compatible series. Otherwise discovery reuses a compatible
+`server.cmd`, PATH executable or managed
 installation, in that order. Stable patch releases in the same major/minor series
 as the [pinned server](https://github.com/sergluka/venue-reader.nvim/blob/master/lua/venue-reader/release.json) are accepted.
 An invalid explicit command produces an error; it is never silently replaced.
