@@ -79,13 +79,19 @@ the replacement too. This is an accepted limitation of the lightweight tracking.
 
 ## SOH display and selection
 
-The query can display SOH as `|` while preserving the original bytes. The plugin
-leaves window conceal options unchanged: `conceallevel=0` leaves SOH unconcealed,
-and `concealcursor` controls conceal on the cursor line. For example, opt in for
-the current window:
+With the FIX parser active, the query displays SOH as `|` while preserving the
+original bytes. The FIX ftplugin defaults to `conceallevel=2` and
+`concealcursor=nc`. Conceal stays active on the cursor line in Normal and
+Command-line modes; Insert and Visual modes reveal SOH on that line.
+
+Load the plugin before the buffer's `FileType` event. `setup()` does not reapply
+ftplugin defaults to buffers that were already open before plugin loading.
+
+Override these window-local defaults in `after/ftplugin/fix.lua`, or use
+`:setlocal` for the current window. For example, to display raw SOH:
 
 ```vim
-setlocal conceallevel=2 concealcursor=nc
+setlocal conceallevel=0
 ```
 
 The optional nvim-treesitter-textobjects **main** engine handles selection through
