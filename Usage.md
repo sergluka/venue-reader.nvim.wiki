@@ -51,6 +51,46 @@ The plugin adds [decoded yank and server command helpers](https://github.com/ser
 and [optional syntax/textobjects](https://github.com/sergluka/venue-reader.nvim/wiki/Tree-sitter).
 These helpers preserve native LSP ownership of requests and refreshes.
 
+## Why a custom symbol picker?
+
+With optional Snacks, `:VenueReader symbols` lets you browse and search FIX
+messages, groups, and fields in a tree while the list is still loading.
+
+We chose Snacks over Telescope because Telescope's built-in document-symbol
+picker shows a flat list rather than a tree. Snacks preserves the visible
+hierarchy of messages, repeating groups, and fields, making their relationships
+easier to follow.
+
+The built-in `Snacks.picker.lsp_symbols()` in the Snacks version used by this
+plugin waits for the complete server response. On large logs, that means waiting
+to navigate even when the server has already found useful results. Our custom
+picker uses the same Snacks interface but displays results as they arrive,
+keeping your search and selection as the list grows.
+
+This relies on standard LSP partial results for document symbols. Native support
+in Snacks is tracked in [Snacks #2993: support streaming LSP document symbols](https://github.com/folke/snacks.nvim/issues/2993).
+Once Snacks implements that support, the custom picker can be replaced by the
+built-in one.
+
+Snacks is optional. Set `symbols.enabled = false` in the plugin setup to disable
+this picker; native `vim.lsp.buf.document_symbol()` remains available without it.
+
+## Optional symbol keybinding
+
+With Snacks installed and the picker enabled, use `<localleader><localleader>`
+to open the symbol tree in FIX buffers:
+
+```lua
+-- ~/.config/nvim/ftplugin/fix.lua
+vim.keymap.set("n", "<localleader><localleader>", "<cmd>VenueReader symbols<cr>", {
+  buffer = true,
+  desc = "Venue Reader symbols",
+})
+```
+
+`<localleader>` uses `vim.g.maplocalleader`; when it is `,`, press `,,`.
+The plugin does not install this mapping automatically.
+
 ## In-editor help
 
 Use `:help venue-reader` for the offline reference. The

@@ -9,20 +9,30 @@ completed behavior.
 
 ## Interactive feature worktrees
 
-From the plugin checkout you want to test:
+No particular directory layout is required. Keep the plugin and server checkouts
+wherever you prefer. From the plugin checkout you want to test, specify the server
+source directory:
+
+```sh
+make dev SERVER_DIR=/absolute/path/to/server-checkout
+```
+
+For supported layouts, the launcher can find the server automatically:
 
 ```sh
 make dev
 ```
 
-Git selects the server worktree on the same branch as the plugin. The primary
-`venue-reader` repository must be next to the primary plugin checkout; worktrees
-can live elsewhere. Directory names do not need to match. No match, multiple
-matches or detached HEAD require an explicit override:
+It looks for `venue-reader` next to the plugin checkout, then next to the plugin's
+primary checkout. Matching branch names are not required; detached HEAD works too.
 
-```sh
-make dev SERVER_DIR=/absolute/path/to/server-worktree
-```
+The maintainer's personal `repos/` and `workspaces/<task>/` layout also has an
+automatic lookup rule: use the feature's server when present, otherwise
+`repos/venue-reader`. The working directory selects the feature when inside
+`workspaces/<task>/`; otherwise the plugin checkout selects it. This is an optional
+convenience, not a required project structure. `SERVER_DIR` always takes precedence.
+A selected path that exists but lacks a readable `Cargo.toml` fails without falling
+back to another checkout.
 
 The launcher builds that server in Cargo's dev profile and loads the plugin from
 its own checkout. It reads the binary path from Cargo's compiler-artifact output,
@@ -38,9 +48,8 @@ Open a log with `:edit`, or supply file arguments directly:
 nvim -u /absolute/path/to/plugin-worktree/scripts/dev.lua log.fix
 ```
 
-Matching Git branches select future worktrees without editing config or release
-pins; use `SERVER_DIR` (or `VENUE_READER_DEV_SERVER_DIR` for direct startup) to
-select a different pairing. The server still needs to be compatible with the selected
+Use `SERVER_DIR` (or `VENUE_READER_DEV_SERVER_DIR` for direct startup) to
+select any server checkout without editing config or release pins. The server still needs to be compatible with the selected
 plugin. Server project/modeline settings remain active. Restart to rebuild the
 server and reload plugin changes. `make dev NVIM=/path/to/nvim` selects Neovim.
 See `:help venue-reader-dev-launcher` for the offline reference.
