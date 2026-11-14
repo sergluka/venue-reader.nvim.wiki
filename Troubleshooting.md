@@ -34,6 +34,13 @@ Buffers share a native client when they belong to the same managed session.
 Lifecycle helpers act on clients named `venue_reader` across roots. A crash is
 reported by Neovim; there is no separate plugin recovery loop.
 
+## Native code-action limitations
+
+An action requested for the initial state of a document can apply stale edits
+if the buffer changes before selection. This can insert incorrect text. If the
+buffer changes while the action menu is open, dismiss it and request actions
+again. This Neovim limitation was reproduced on **0.12.2 and 0.12.5**.
+
 ## No message summaries or field hints
 
 Inspect the selected summary mode, native inlay/CodeLens gate, effective channel
