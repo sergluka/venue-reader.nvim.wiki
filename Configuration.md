@@ -135,6 +135,3 @@ Use `:help venue-reader-setup` for the offline reference. The
 covers the same topic in Vim help format.
 
 The compatible server series is declared in the central release manifest.
-This development branch requires a compatible local build through `server.cmd`
-or native `cmd`; automatic installation reports an incompatible pin until a
-corresponding server release is pinned.

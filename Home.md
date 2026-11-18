@@ -9,12 +9,6 @@ Start with the [plugin README](https://github.com/sergluka/venue-reader.nvim/blo
 for installation and first use. These pages describe the current implementation.
 The language server also works without this plugin.
 
-## Local wiki and publication
-
-The plugin repository is private. This wiki is prepared in the sibling local
-`venue-reader.nvim.wiki` checkout; GitHub wiki publication is deferred until the
-project is public. Links to this plugin's GitHub wiki pages are future publication
-addresses. Until then, open the corresponding Markdown files in this checkout.
 Bundled `:help venue-reader` is available offline after installing the plugin.
 
 ## Find what you need
