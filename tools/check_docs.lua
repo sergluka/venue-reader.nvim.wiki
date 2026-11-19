@@ -1,8 +1,10 @@
 local wiki = vim.fs.normalize(vim.fn.fnamemodify(debug.getinfo(1, "S").source:sub(2), ":p:h:h"))
-local parent = vim.fs.dirname(wiki)
-local plugin = parent .. "/venue-reader.nvim"
-local server = parent .. "/venue-reader"
-local server_wiki = parent .. "/venue-reader.wiki"
+local select_checkout = dofile(wiki .. "/tools/checkout_paths.lua")(wiki)
+wiki = select_checkout("venue-reader.nvim.wiki", "Home.md", vim.env.VENUE_READER_DOC_PLUGIN_WIKI)
+local plugin =
+  select_checkout("venue-reader.nvim", "lua/venue-reader/init.lua", vim.env.VENUE_READER_DOC_PLUGIN)
+local server = select_checkout("venue-reader", "Cargo.toml", vim.env.VENUE_READER_DOC_SERVER)
+local server_wiki = select_checkout("venue-reader.wiki", "Home.md", vim.env.VENUE_READER_DOC_WIKI)
 local errors, links_checked, examples = {}, 0, 0
 
 local function check(condition, message)
@@ -116,7 +118,7 @@ for _, path in ipairs({
   server .. "/Cargo.toml",
   server_wiki .. "/Home.md",
 }) do
-  check(vim.fn.filereadable(path) == 1, "Required sibling checkout is missing: " .. path)
+  check(vim.fn.filereadable(path) == 1, "Required checkout is missing: " .. path)
 end
 for _, path in ipairs(vim.fn.glob(wiki .. "/**/*.md", false, true)) do
   check(vim.fs.dirname(path) == wiki, "Wiki pages must be at the repository root: " .. path)

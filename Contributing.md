@@ -190,18 +190,23 @@ commands and explicitly unexecuted platform placeholders.
 
 ## Documentation maintenance
 
-Keep the `venue-reader.nvim` and `venue-reader.nvim.wiki` checkouts beside each
-other. The README covers first use. The wiki holds detailed browser reference.
+The README covers first use. The wiki holds detailed browser reference.
 The split `doc/venue-reader*.txt` files provide the same topics in native help,
 using tags and plain-text examples instead of Markdown links and images.
 
-Update affected surfaces together. For offline documentation checks, keep
-`venue-reader.nvim`, `venue-reader.nvim.wiki`, `venue-reader` and
-`venue-reader.wiki` checkouts beside each other. Run from the plugin checkout:
+From the plugin wiki checkout, run:
 
 ```sh
-nvim --headless -u NONE -i NONE -l ../venue-reader.nvim.wiki/tools/check_docs.lua
+nvim --headless -u NONE -i NONE -l tools/check_docs.lua
+python3 -m unittest discover -s tools
 ```
+
+Adjacent checkouts work automatically. To select a checkout explicitly, set
+`VENUE_READER_DOC_PLUGIN`, `VENUE_READER_DOC_SERVER`, `VENUE_READER_DOC_WIKI`
+(server wiki) or `VENUE_READER_DOC_PLUGIN_WIKI`. In the maintainer workspace,
+the checker uses the feature containing the current directory, then the feature
+containing the script if run elsewhere. Missing dependencies come from `repos/`.
+An invalid selected checkout raises an error.
 
 The checker validates Markdown links and anchors, wiki navigation, native help
 cross-references/tags and Lua example syntax against local files. It does not
