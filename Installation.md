@@ -20,7 +20,7 @@ return {
     },
     opts = {}, -- adapter options
     config = function(_, opts)
-      vim.lsp.config("venue_reader", { settings = { fix = {} } })
+      vim.lsp.config("venue-reader", { settings = { fix = {} } })
       require("venue-reader").setup(opts)
     end,
   },

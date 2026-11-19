@@ -70,7 +70,7 @@ spec, retaining your regular paths as fallbacks. For lazy.nvim:
     },
   },
   config = function(_, opts)
-    vim.lsp.config("venue_reader", { settings = { fix = {} } })
+    vim.lsp.config("venue-reader", { settings = { fix = {} } })
     require("venue-reader").setup(opts)
   end,
 }

@@ -25,13 +25,13 @@ clients configured independently.
 
 Confirm `:set filetype?` reports `fix`. Use a normal buffer with an explicit
 name; `:file /path/log.fix` names a buffer without writing it. Use
-`:lsp enable venue_reader` if automatic attachment was disabled. Inspect status
+`:lsp enable venue-reader` if automatic attachment was disabled. Inspect status
 for executable/version or installation errors. See
 [Installation](https://github.com/sergluka/venue-reader.nvim/wiki/Installation)
 for discovery and manual executable configuration.
 
 Buffers share a native client when they belong to the same managed session.
-Lifecycle helpers act on clients named `venue_reader` across roots. A crash is
+Lifecycle helpers act on clients named `venue-reader` across roots. A crash is
 reported by Neovim; there is no separate plugin recovery loop.
 
 ## Native code-action limitations
@@ -99,7 +99,7 @@ Use the server's
 [troubleshooting guide](https://github.com/sergluka/venue-reader/wiki/Troubleshooting)
 for dictionary resolution, input formats, diagnostics and generic LSP behavior.
 Use its [settings reference](https://github.com/sergluka/venue-reader/wiki/Configuration-Reference)
-for settings registered through `vim.lsp.config("venue_reader", { settings = ... })`.
+for settings registered through `vim.lsp.config("venue-reader", { settings = ... })`.
 
 ## In-editor help
 

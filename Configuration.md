@@ -5,10 +5,15 @@
 Server settings belong to Neovim's native LSP configuration. The plugin owns
 server acquisition, summary placement, command deadlines and optional syntax.
 
+When upgrading from `venue_reader`, use `venue-reader` in `vim.lsp.config`,
+`vim.lsp.enable`, client-name filters and `:lsp` commands. Rename any
+`lsp/venue_reader.lua` or `after/lsp/venue_reader.lua` file to
+`venue-reader.lua` in the same directory.
+
 ## Native settings and adapter options
 
 ```lua
-vim.lsp.config("venue_reader", {
+vim.lsp.config("venue-reader", {
   settings = { fix = {
     inlayHints = {
       tagNames = { enabled = true },
@@ -51,7 +56,7 @@ An explicit native `cmd` takes precedence over server options and bypasses
 discovery and installation. It may be an argv list or a native transport function:
 
 ```lua
-vim.lsp.config("venue_reader", {
+vim.lsp.config("venue-reader", {
   cmd = { "/absolute/path/to/venue-reader", "--stdio" },
   root_dir = function(buffer, on_dir)
     local directory = vim.fs.root(buffer, ".git")
@@ -106,7 +111,7 @@ to apply them to a new client. For a live change, mutate the existing client's
 settings table and notify the server, preserving its managed summary keys:
 
 ```lua
-for _, client in ipairs(vim.lsp.get_clients({ name = "venue_reader" })) do
+for _, client in ipairs(vim.lsp.get_clients({ name = "venue-reader" })) do
   client.settings.fix.hover = { enabled = false }
   client:notify("workspace/didChangeConfiguration", { settings = client.settings })
 end
