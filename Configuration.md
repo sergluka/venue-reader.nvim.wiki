@@ -22,7 +22,6 @@ vim.lsp.config("venue-reader", {
   } },
 })
 require("venue-reader").setup({
-  server = { auto_install = true },
   summary = { mode = "front", semantic_highlighting = true },
   commands = { timeout_ms = 5000 },
   treesitter = { enabled = true, auto_install = true },
@@ -35,35 +34,49 @@ the server's [configuration reference](https://github.com/sergluka/venue-reader/
 and [configuration sources](https://github.com/sergluka/venue-reader/wiki/Configuration).
 This wiki does not maintain another server-settings schema.
 
+## Server updates
+
+| `server.update_version` | Without an explicit command | With `server.cmd` or native LSP `cmd` |
+| --- | --- | --- |
+| Omitted or `nil` | Follow the latest stable release in the supported major. | Use the supplied command without automatic downloads. |
+| `false` | Reuse an installed compatible server without automatic downloads. | Use the supplied command without automatic downloads. |
+| `"latest"` | Follow the latest stable release in the supported major. | Setup error. |
+| Exact stable version in the supported major, such as `"0.4.0"` | Use only that version and install it if necessary. | Setup error. |
+
+Choose a stable tag from the [server releases](https://github.com/sergluka/venue-reader/releases).
+Use three decimal components without leading zeros, a `v` prefix or a prerelease suffix.
+For a tag such as `v0.4.0`, set `server.update_version = "0.4.0"`.
+Tree-sitter keeps its separate `treesitter.auto_install` setting.
+
 ## Existing server or offline use
 
 ```lua
 require("venue-reader").setup({
   server = {
     cmd = { "/absolute/path/to/venue-reader", "--stdio" },
-    auto_install = false,
+    update_version = false,
   },
   treesitter = { enabled = false },
 })
 ```
 
-`server.cmd` is an argv list without shell parsing; its executable must support
-`--version`. This example disables optional syntax, leaving LSP available. Omit
-the syntax option to allow parser reuse and installation when its optional
-manager is available. Runtime executable changes require `:VenueReader restart`.
+An explicit `server.cmd` or native LSP `cmd` selects a user-owned server and
+disables automatic installation and updates. With either command,
+`server.update_version` can be omitted, `nil`, or `false`. An explicit
+`"latest"` or exact version with either command raises an error during setup.
+`:VenueReader install server [version]` remains available to install a
+separate managed copy.
 
-An explicit native `cmd` takes precedence over server options and bypasses
-discovery and installation. It may be an argv list or a native transport function:
+`server.cmd` is an argv list whose executable must support `--version`.
+The example also disables optional syntax. Use `:VenueReader restart` after
+replacing an external binary.
+
+Neovim uses the native `cmd` when both it and `server.cmd` are configured.
+The native command may be an argv list or a transport function:
 
 ```lua
 vim.lsp.config("venue-reader", {
   cmd = { "/absolute/path/to/venue-reader", "--stdio" },
-  root_dir = function(buffer, on_dir)
-    local directory = vim.fs.root(buffer, ".git")
-    if directory then
-      on_dir(directory)
-    end
-  end,
 })
 require("venue-reader").setup()
 ```

@@ -2,9 +2,8 @@
 
 [Home](https://github.com/sergluka/venue-reader.nvim/wiki/Home)
 
-The pinned server provides structured `fix.decode` results and
-`fix.listDictionaries` for decoded yank and the dictionary chooser. Automatic
-installation supplies a supporting release. The plugin reports missing commands
+Decoded yank and the dictionary chooser use structured `fix.decode` results and
+`fix.listDictionaries`. The plugin reports missing commands
 or unsupported results without retrying through a different interface.
 
 | Command | Result |
@@ -95,7 +94,8 @@ Use `require("venue-reader")` for the public module.
 | `setup(opts)` | Configure and enable the adapter |
 | `start()`, `stop()`, `restart()` | Native lifecycle helpers described in [Usage](https://github.com/sergluka/venue-reader.nvim/wiki/Usage) |
 | `status([bufnr])` | Return session, acquisition, annotation and Tree-sitter state |
-| `install([target])` | Discover/install `"server"` (default) or `"grammar"` |
+| `install("server", version)` | Install the given stable version in the supported major, or pass `"latest"`. Omitting the version or calling `install()` selects the latest compatible release. |
+| `install("grammar")` | Install the optional parser. |
 | `summary(mode)` | Select `front`, `above`, `hidden`, `codelens` or `off` |
 | `current_summary([opts])` | Cached cursor-row text, chunks or statusline content |
 | `yank([opts])` | Decode a cursor field, line range or live Visual selection |

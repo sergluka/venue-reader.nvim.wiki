@@ -26,9 +26,21 @@ clients configured independently.
 Confirm `:set filetype?` reports `fix`. Use a normal buffer with an explicit
 name; `:file /path/log.fix` names a buffer without writing it. Use
 `:lsp enable venue-reader` if automatic attachment was disabled. Inspect status
-for executable/version or installation errors. See
+for the selected executable and any acquisition error. If an explicit `server.cmd`
+or native LSP `cmd` fails, correct its executable path or transport and ensure
+that it reports a stable version in the supported major. A managed installation
+does not replace the configured command.
+
+If the managed binary is missing, run `:VenueReader install server` (supply
+the exact version if pinned), followed by `:VenueReader restart`. See
 [Installation](https://github.com/sergluka/venue-reader.nvim/wiki/Installation)
 for discovery and manual executable configuration.
+
+If status identifies a damaged managed binary, move its platform directory
+aside and run `:VenueReader install server <version>` again. To return to a
+retained working version, save that version as `server.update_version` in your
+config. Reapply `setup()` with the new options and run `:VenueReader restart`,
+or reopen Neovim to load the saved config.
 
 Buffers share a native client when they belong to the same managed session.
 Lifecycle helpers act on clients named `venue-reader` across roots. A crash is

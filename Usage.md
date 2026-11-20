@@ -16,12 +16,14 @@ file's directory. Native `root_dir` can supply another rule. Buffers in the same
   is running), using the configured native transport or server discovery.
 - `:VenueReader summary front|above|hidden|codelens|off` selects the session summary mode.
 - `:VenueReader status` shows session, binary, version, acquisition and failure state.
-- `:VenueReader install server` explicitly retries discovery/installation.
+- `:VenueReader install server [version]` installs a managed release once. Omit the version for the latest compatible stable release.
 - `:VenueReader install grammar` retries optional FIX parser acquisition.
 - `:checkhealth venue-reader` reports version requirements and current state.
 
 Equivalent Lua functions are `start`, `stop`, `restart`, `status`,
-`install("server" | "grammar")` and `summary(mode)`. `install()` defaults to server.
+`install("server", version)`, `install("grammar")` and `summary(mode)`.
+`install()` selects the latest compatible server. For a one-time pin use, for
+example, `install("server", "0.4.0")`.
 The helpers use native command scope: they target all clients named
 `venue-reader`, including different roots. Native restart preserves attached
 buffers. Stop terminates current clients; use `:lsp disable venue-reader` to
